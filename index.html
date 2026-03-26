@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Alles Gute zum 65. Geburtstag!</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #800080; /* lila einfarbig */
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 40px 20px 10px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+header .small-text {
+    font-size: 1em;
+    margin-top: 5px;
+    color: #f0e68c; /* leicht gelblich für Kontrast */
+}
+
+.date {
+    font-size: 1.2em;
+    margin-top: 5px;
+}
+
+.section {
+    margin: 30px 20px;
+    background-color: #4b0082; /* etwas dunkleres Lila für Abschnitte */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+audio {
+    margin-top: 10px;
+    width: 90%;
+}
+
+img {
+    width: 300px;
+    border-radius: 15px;
+    margin: 40px 0 20px 0;
+}
+
+/* sanftes Einblenden der Happy Birthday Musik */
+@keyframes fadein {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.audio-container {
+  animation: fadein 2s;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Alles Gute zum 65. Geburtstag!</h1>
+<div class="small-text">wünscht dir Maja</div>
+<div class="date">27.03.2026</div>
+</header>
+
+<!-- Autoplay Happy Birthday -->
+<div class="audio-container">
+<audio id="happy" autoplay>
+<source src="happybirthday.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- Musikabschnitte -->
+<div class="section">
+<h2>Happy Birthday</h2>
+<audio controls>
+<source src="happybirthday.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="section">
+<h2>Orappendudai</h2>
+<audio controls>
+<source src="orappendudai.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="section">
+<h2>Largo (Vivaldi)</h2>
+<audio controls>
+<source src="largo.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="section">
+<h2>Memory (Cats)</h2>
+<audio controls>
+<source src="memory.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- Foto ganz unten -->
+<img src="bild.jpg" alt="Foto">
+
+<script>
+// sanftes Einblenden von Happy Birthday
+let happy = document.getElementById("happy");
+happy.volume = 0;
+let vol = 0;
+let fadeIn = setInterval(function(){
+  if(vol < 0.5){ // max Lautstärke 50%
+    vol += 0.01;
+    happy.volume = vol;
+  } else {
+    clearInterval(fadeIn);
+  }
+}, 100);
+</script>
+
+</body>
+</html>
